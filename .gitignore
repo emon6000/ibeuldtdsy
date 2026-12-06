@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+!.env.example
+/backups/
+/exports/
+/recordings/
+*.dump
+*.backup
+*.log
+
+# Local manual contains an identifiable account screenshot
+/docs/IELTS_Journey_User_Manual.pdf

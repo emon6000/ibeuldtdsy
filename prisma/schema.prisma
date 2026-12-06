@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+  output = "../node_modules/@journey/db"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model JourneyUser {
+  id        String           @id @default(uuid())
+  email     String           @unique
+  hash      String
+  name      String
+  goal      Json
+  createdAt DateTime         @default(now())
+  sessions  JourneySession[]
+  entries   JourneyEntry[]
+}
+
+model JourneySession {
+  token   String      @id
+  userId  String
+  expires DateTime
+  owner   JourneyUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model JourneyAttempt {
+  key   String   @id
+  count Int
+  since DateTime
+}
+
+model JourneyEntry {
+  id        String         @id @default(uuid())
+  userId    String
+  kind      String
+  day       String
+  title     String
+  data      Json
+  parentId  String?
+  parent    JourneyEntry?  @relation("children", fields: [parentId, userId], references: [id, userId], onDelete: Cascade)
+  children  JourneyEntry[] @relation("children")
+  owner     JourneyUser    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([id, userId])
+  @@index([userId, kind, day])
+  @@index([userId, title])
+}
+
+model JourneyResource {
+  url      String @id
+  title    String
+  category String
+  position Int
+}

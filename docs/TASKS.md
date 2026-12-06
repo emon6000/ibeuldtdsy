@@ -1,0 +1,8 @@
+# Implementation order and acceptance checks
+1. Inspect repo and versions; verify .env ignored and DB connectivity without secrets. Initialize Git if appropriate; preserve existing app. Install only necessary dependencies; use npm lockfile. Set up schema, migrations and secure accounts.
+2. Build responsive shell and shared components; dashboard empty state. Implement login, logout, authorization. Verify two separate accounts cannot access each other's records even with guessed IDs.
+3. Practice CRUD and analytics: create multiple entries/day, edit/delete, filter, persist after reload; test band calculation and comparable-test filtering, missing data. No fake scores.
+4. Vocabulary CRUD/discovery: multiple synonyms/antonyms/examples, duplicate warning, date filters and search; confirm persistence and ownership. Export per-user JSON/CSV. P0 checkpoint: lint, typecheck, build, smoke test. Fix failures before next phase.
+5. P1 in order: reviews, mistakes, journal, planner, resource links, full mocks. Each must persist and validate, with real UI. Test mock rounding (6.25→6.5, 6.75→7), no double counting; review scheduling; user isolation.
+6. P2 only if P0/P1 stable. No AI.
+7. Final verification: npm run lint (or project lint command), npx tsc --noEmit, npm run build, tests as available; local production startup, mobile layout check; document Tailscale and backup. User must test real phone and authorize friend; do not claim remote test without evidence. Report exact commands and results, unresolved issues, next action. Update PROGRESS.md after each checkpoint. Avoid destructive DB commands and repeated broad refactors.

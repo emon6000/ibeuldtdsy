@@ -1,0 +1,1 @@
+Follow AGENTS.md and docs/ for this Next.js IELTS Journey app. Keep changes small and consistent. Use TypeScript, Zod validation, owner-scoped DB operations, responsive reusable components. Never expose secrets, fake scores, bypass authentication, reset DB or add AI/paid dependencies to MVP. Run relevant checks and update progress when implementing a feature.
